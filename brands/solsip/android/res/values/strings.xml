@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="app_name" translatable="false">&appName;</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="notification_account_registration_error_message">Open &appName; to refresh the registration</string>
+<string name="notification_call_redirection_message">The call will be redirected through &appName; in 4 seconds unless you say otherwise.</string>
+<string name="welcome_page_subtitle">in &appName;</string>
+<string name="assistant_login_third_party_sip_account_title">&appName; SIP login</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Some features require a &appName; account, such as group messaging, video conferences…\n\nThese features are hidden when you register with a third party SIP account.\n\nTo enable it in a commercial project, please contact us.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">I prefer to create a &appName; account</string>
+<string name="assistant_permissions_subtitle">To fully enjoy &appName; we need you to grant us the following permissions :</string>
+<string name="assistant_permissions_read_contacts_title"><b>Read contacts:</b> To display your contacts and find whom is using &appName;.</string>
+<string name="help_about_title">About &appName;</string>
+<string name="help_about_user_guide_title">&appName; user guide</string>
+<string name="help_about_privacy_policy_subtitle">What information &appName; collects and uses</string>
+<string name="help_about_contribute_translations_title">Contribute on &appName; translation</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">Use &appName; contact editor for native contacts</string>
+<string name="settings_contacts_ldap_verbose_mode_title">Add LDAP logs to &appName; ones</string>
+<string name="battery_optimization_rationale">&appName; keeps a permanent service running to receive SIP calls. Please allow it to run in the background without restrictions.</string>
+<string name="settings_advanced_go_to_android_app_settings_title">&appName; Android settings</string>
+<string name="manage_account_dialog_international_prefix_help_message">Pick your country to allow &appName; to match your contacts.</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">This mode allows you to enjoy all &appName; features while staying interoperable with any SIP service through point-to-point encryption.</string>
+<string name="contacts_list_filter_popup_see_linphone_only">See &appName; contacts</string>
+<string name="contact_sms_invite_content">Hello, join me on &appName;! You can download it for free at %s</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Thanks to end-to-end encryption technology in &appName;, messages, calls and meetings confidentiality are guaranteed. No-one can decrypt exchanged data, not even ourselves.</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; can\'t open this file.\n\nDo you want to open it in another app (if possible), or export it on your device?</string>
+</resources>

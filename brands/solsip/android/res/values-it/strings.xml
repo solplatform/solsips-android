@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="assistant_third_party_sip_account_warning_explanation">Alcune funzioni richiedono un account &appName;, come i messaggi di gruppo o le videoconferenze…\n\nQueste funzioni non sono disponibili se accedi con un account SIP di terze parti.\n\nPer abilitarle in un progetto commerciale, contattaci.</string>
+<string name="help_about_contribute_translations_title">Contribuisci alla traduzione di &appName;</string>
+<string name="settings_contacts_ldap_verbose_mode_title">Aggiungi i log LDAP a quelli di &appName;</string>
+<string name="settings_advanced_go_to_android_app_settings_title">Impostazioni Android di &appName;</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Questa modalità ti permette di usare tutte le funzioni di &appName; restando interoperabile con qualsiasi servizio SIP grazie alla cifratura punto a punto.</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Mostra i contatti &appName;</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Grazie alla cifratura end-to-end di &appName;, la riservatezza di messaggi, chiamate e riunioni è garantita. Nessuno può decifrare i dati scambiati, nemmeno noi.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Preferisco creare un account &appName;</string>
+<string name="manage_account_dialog_international_prefix_help_message">Scegli il tuo Paese per consentire a &appName; di abbinare i contatti.</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">Usa l\'editor contatti di &appName; per i contatti del dispositivo</string>
+<string name="contact_sms_invite_content">Ciao, raggiungimi su &appName;! Puoi scaricarlo gratuitamente da %s</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="help_about_title">Informazioni su &appName;</string>
+<string name="help_about_user_guide_title">Guida utente di &appName;</string>
+<string name="help_about_privacy_policy_subtitle">Quali informazioni raccoglie e usa &appName;</string>
+<string name="notification_account_registration_error_message">Apri &appName; per aggiornare la registrazione</string>
+<string name="welcome_page_subtitle">in &appName;</string>
+<string name="assistant_permissions_read_contacts_title"><b>Lettura contatti:</b> per mostrare la rubrica e vedere chi usa &appName;.</string>
+<string name="assistant_permissions_subtitle">Per sfruttare &appName; al meglio servono le autorizzazioni seguenti:</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; non può aprire questo file.\n\nVuoi aprirlo in un\'altra app (se possibile) oppure esportarlo sul dispositivo?</string>
+</resources>

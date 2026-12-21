@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="help_about_user_guide_title">Guia do usuário do &appName;</string>
+<string name="notification_channel_call_name">&appName; notificações de chamadas ativas</string>
+<string name="help_about_title">Sobre o &appName;</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Alguns recursos exigem uma conta &appName;, como mensagens em grupo, videoconferências…\n\nEsses recursos ficam ocultos quando você se registra com uma conta SIP de terceiros.\n\nPara habilitá-los em um projeto comercial, entre em contato conosco.</string>
+<string name="assistant_permissions_read_contacts_title"><b>Ler contatos:</b> Para exibir seus contatos e encontrar quem está usando o &appName;.</string>
+<string name="help_about_privacy_policy_subtitle">Quais informações o &appName; coleta e usa</string>
+<string name="notification_channel_incoming_call_name">&appName; notificações de chamadas recebidas</string>
+<string name="notification_channel_missed_call_name">&appName; notificações de chamadas perdidas</string>
+<string name="notification_channel_service_name">&appName; notificação de serviço</string>
+<string name="notification_channel_chat_name">&appName; notificações de mensagens instantâneas</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="welcome_page_subtitle">ao &appName;</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Prefiro criar uma conta &appName;</string>
+<string name="assistant_permissions_subtitle">Para aproveitar ao máximo o &appName; precisamos que você nos conceda as seguintes permissões:</string>
+<string name="help_about_contribute_translations_title">Contribua na tradução do &appName;</string>
+<string name="contact_sms_invite_content">Olá, junte-se a mim no &appName;! Você pode baixá-lo gratuitamente em %s</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Ver contatos &appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="settings_advanced_go_to_android_app_settings_title">Configurações Android do &appName;</string>
+<string name="manage_account_dialog_international_prefix_help_message">Escolha seu país para permitir que o &appName; corresponda aos seus contatos.</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Este modo permite que você aproveite todos os recursos do &appName; enquanto permanece interoperável com qualquer serviço SIP através de criptografia ponto a ponto.</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Graças à tecnologia de criptografia de ponta a ponta no &appName;, a confidencialidade de mensagens, chamadas e reuniões é garantida. Ninguém pode descriptografar os dados trocados, nem mesmo nós.</string>
+<string name="conversation_dialog_open_or_export_file_message">O &appName; não pode abrir este arquivo.\n\nVocê quer abri-lo em outro aplicativo (se possível) ou exportá-lo para o seu dispositivo?</string>
+<string name="notification_channel_account_error_name">&appName; notificações de erro da conta</string>
+<string name="notification_account_registration_error_message">Abra &appName; para atualizar o registro</string>
+</resources>

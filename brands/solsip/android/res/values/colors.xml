@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SolSIP: цветовая гамма/акценты — как у бренда xmobile (золото).
+    Исключение — фон иконки (brand_icon_bg #FFFFFF, иконки SolSIP).
+    Splash-фон не переопределяем → main #0B1F45 (как у xmobile).
+-->
+<resources>
+    <color name="xmobile_gold_edge">#B8860B</color>
+    <color name="xmobile_gold_center">#F5D76E</color>
+
+    <!-- Solid accent: was Linphone orange #FF5E00 -->
+    <color name="orange_main_500">@color/xmobile_gold_edge</color>
+    <color name="status_bar">@color/xmobile_gold_edge</color>
+
+    <!-- Launcher icon bg — только иконка (SolSIP): белый -->
+    <color name="brand_icon_bg">#FFFFFF</color>
+</resources>

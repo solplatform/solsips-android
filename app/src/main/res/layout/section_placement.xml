@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View" />
+        <variable name="viewModel" type="org.linphone.ui.main.promo.viewmodel.PromoViewModel" />
+        <variable name="submitAppClickListener" type="View.OnClickListener" />
+    </data>
+
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/section_placement"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/shape_squircle_white_background">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/section_header_style"
+        android:id="@+id/section_placement_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="10dp"
+        android:padding="10dp"
+        android:text="@string/promo_section_placement"
+        app:layout_constraintWidth_max="@dimen/section_max_width"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_contact_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/promo_app_contact"
+        app:layout_constraintTop_toBottomOf="@id/section_placement_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/placement_contact"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:hint="@string/promo_app_contact_hint"
+        android:inputType="textEmailAddress"
+        android:text="@={viewModel.placementContact}"
+        android:background="@drawable/shape_squircle_white_background"
+        android:padding="10dp"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/placement_contact_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_country_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_app_country"
+        app:layout_constraintTop_toBottomOf="@id/placement_contact"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Spinner
+        android:id="@+id/placement_country_spinner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:prompt="@string/promo_app_country_hint"
+        android:background="@drawable/shape_squircle_white_background"
+        app:layout_constraintTop_toBottomOf="@id/placement_country_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Stats for country -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/stats_country"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:textSize="11sp"
+        android:textColor="?attr/colorSecondary"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/placement_country_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_region_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_app_region"
+        app:layout_constraintTop_toBottomOf="@id/placement_country_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Spinner
+        android:id="@+id/placement_region_spinner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:prompt="@string/promo_app_region_hint"
+        android:background="@drawable/shape_squircle_white_background"
+        app:layout_constraintTop_toBottomOf="@id/placement_region_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Stats for region -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/stats_region"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:textSize="11sp"
+        android:textColor="?attr/colorSecondary"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/placement_region_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_city_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_app_city"
+        app:layout_constraintTop_toBottomOf="@id/placement_region_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Spinner
+        android:id="@+id/placement_city_spinner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:prompt="@string/promo_app_city_hint"
+        android:background="@drawable/shape_squircle_white_background"
+        app:layout_constraintTop_toBottomOf="@id/placement_city_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Stats for city -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/stats_city"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:textSize="11sp"
+        android:textColor="?attr/colorSecondary"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/placement_city_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_postal_code_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_app_postal_code"
+        app:layout_constraintTop_toBottomOf="@id/placement_city_spinner"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/placement_postal_code"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:hint="@string/promo_app_postal_code_hint"
+        android:inputType="text"
+        android:text="@={viewModel.placementPostalCode}"
+        android:background="@drawable/shape_squircle_white_background"
+        android:padding="10dp"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/placement_postal_code_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Refresh button for postal code stats -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/refresh_stats_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"
+        android:padding="8dp"
+        android:text="↻"
+        android:textSize="18sp"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/placement_postal_code"
+        app:layout_constraintBottom_toBottomOf="@id/placement_postal_code"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Stats for postal code -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/stats_postal_code"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:textSize="11sp"
+        android:textColor="?attr/colorSecondary"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/placement_postal_code"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Кнопка обновления геопозиции (скрыта при наличии почтовых индексов) -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/refresh_geo_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"
+        android:padding="8dp"
+        android:text="↻"
+        android:textSize="18sp"
+        android:textColor="?attr/colorPrimary"
+        android:visibility="@{viewModel.geoLoading &amp;&amp; !viewModel.hasPostalCodes() ? View.VISIBLE : View.GONE}"
+        app:layout_constraintTop_toTopOf="@id/placement_postal_code"
+        app:layout_constraintBottom_toBottomOf="@id/placement_postal_code"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Индикатор загрузки геопозиции (скрыт при наличии почтовых индексов) -->
+    <ProgressBar
+        android:id="@+id/geo_loading_indicator"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="@{viewModel.geoLoading &amp;&amp; !viewModel.hasPostalCodes() ? View.VISIBLE : View.GONE}"
+        app:layout_constraintTop_toTopOf="@id/placement_postal_code"
+        app:layout_constraintBottom_toBottomOf="@id/placement_postal_code"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_from_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_placement_from"
+        app:layout_constraintTop_toBottomOf="@id/placement_postal_code"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/placement_from"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:hint="@string/promo_placement_from_hint"
+        android:background="@drawable/shape_squircle_white_background"
+        android:padding="10dp"
+        android:textSize="13sp"
+        android:focusable="false"
+        android:clickable="true"
+        android:longClickable="false"
+        app:layout_constraintTop_toBottomOf="@id/placement_from_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/header_style"
+        android:id="@+id/placement_to_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/promo_placement_to"
+        app:layout_constraintTop_toBottomOf="@id/placement_from"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/placement_to"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:hint="@string/promo_placement_to_hint"
+        android:background="@drawable/shape_squircle_white_background"
+        android:padding="10dp"
+        android:textSize="13sp"
+        android:focusable="false"
+        android:clickable="true"
+        android:longClickable="false"
+        app:layout_constraintTop_toBottomOf="@id/placement_to_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Кнопка "Отправить заявку" — видна если есть аккаунты и это не ads-аккаунт -->
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/tertiary_button_label_style"
+        android:id="@+id/submit_app_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/promo_app_submit"
+        android:visibility="@{viewModel.hasAccounts &amp;&amp; !viewModel.isAdsAccount ? View.VISIBLE : View.GONE}"
+        app:layout_constraintTop_toBottomOf="@id/placement_to"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/share_app_button" />
+
+    <!-- Кнопка "Поделиться в чат" — видна если есть аккаунты (кроме ads-аккаунта) -->
+    <androidx.appcompat.widget.AppCompatTextView
+        style="@style/tertiary_button_label_style"
+        android:id="@+id/share_app_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/promo_app_share"
+        android:visibility="@{viewModel.hasAccounts &amp;&amp; !viewModel.isAdsAccount ? View.VISIBLE : View.GONE}"
+        app:layout_constraintTop_toBottomOf="@id/submit_app_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Блок для ads-аккаунта: "Поделиться в чат" + "Разместить рекламу" -->
+    <LinearLayout
+        android:id="@+id/ads_buttons_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="@{viewModel.isAdsAccount ? View.VISIBLE : View.GONE}"
+        app:layout_constraintTop_toBottomOf="@id/placement_to"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/tertiary_button_label_style"
+            android:id="@+id/ads_share_app_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/promo_app_share" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/tertiary_button_label_style"
+            android:id="@+id/place_ad_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/promo_place_ad"
+            android:onClick="@{(view) -> viewModel.placeAd(view)}" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Welcome mark: full XMobile logo (X + MOBILE) -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/brand_full_logo"
+    android:gravity="center" />

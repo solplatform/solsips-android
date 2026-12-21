@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="welcome_page_subtitle">w &appName;</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Niektóre funkcje wymagają konta &appName;, np. wiadomości grupowe, wideokonferencje…\n\nFunkcje te są ukryte, gdy rejestrujesz się za pomocą konta SIP innej firmy.\n\nAby włączyć je w projekcie komercyjnym, skontaktuj się z nami.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Wolę utworzyć konto &appName;</string>
+<string name="assistant_permissions_subtitle">Aby w pełni korzystać z aplikacji &appName;, musisz udzielić nam następujących uprawnień :</string>
+<string name="assistant_permissions_read_contacts_title"><b>Odczytuj kontakty:</b> Aby wyświetlić swoje kontakty i znaleźć osoby korzystające z aplikacji &appName;.</string>
+</resources>

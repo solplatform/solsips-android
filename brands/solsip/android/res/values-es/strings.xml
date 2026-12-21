@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_channel_call_name">&appName; notificaciones de llamadas activas</string>
+<string name="notification_channel_missed_call_name">&appName; notificaciones de llamadas perdidas</string>
+<string name="notification_channel_service_name">&appName; notificación de servicio</string>
+<string name="notification_channel_chat_name">&appName; notificaciones de mensajes instantáneos</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="notification_channel_incoming_call_name">&appName; notificaciones de llamadas entrantes</string>
+<string name="welcome_page_subtitle">en &appName;</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Algunas funciones requieren una cuenta &appName; como la mensajería grupal, las videoconferencias, etc.\n\nEstas funciones están ocultas al registrarse con una cuenta SIP de terceros.\n\nPara habilitarlas en un proyecto comercial, contáctenos.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Prefiero crear una cuenta; &appName;</string>
+<string name="assistant_permissions_subtitle">Para disfrutar plenamente de &appName; necesitamos que nos concedas los siguientes permisos:</string>
+<string name="help_about_title">Acerca de &appName;</string>
+<string name="assistant_permissions_read_contacts_title"><b>Leer contactos:</b> para mostrar tus contactos y encontrar quién está usando &appName;.</string>
+<string name="help_about_user_guide_title">&appName; Guía del usuario</string>
+<string name="help_about_privacy_policy_subtitle">Qué información recopila y utiliza &appName;</string>
+<string name="help_about_contribute_translations_title">Contribuir a la traducción de &appName;</string>
+</resources>

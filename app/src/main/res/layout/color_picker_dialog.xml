@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="?attr/color_background_contrast_in_dark_mode">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/promo_preview_custom_color"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
+        android:textColor="?attr/color_main1_500" />
+
+    <!-- R SeekBar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/color_picker_r_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="R: 128"
+            android:textSize="14sp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="60dp"
+            android:textColor="?attr/color_main2_600" />
+
+        <SeekBar
+            android:id="@+id/color_picker_r"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="255"
+            android:progress="128"
+            android:thumbTint="?attr/color_main1_500"
+            android:progressTint="?attr/color_main1_500" />
+
+    </LinearLayout>
+
+    <!-- G SeekBar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="12dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/color_picker_g_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="G: 128"
+            android:textSize="14sp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="60dp"
+            android:textColor="?attr/color_main2_600" />
+
+        <SeekBar
+            android:id="@+id/color_picker_g"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="255"
+            android:progress="128"
+            android:thumbTint="?attr/color_main1_500"
+            android:progressTint="?attr/color_main1_500" />
+
+    </LinearLayout>
+
+    <!-- B SeekBar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="12dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/color_picker_b_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="B: 128"
+            android:textSize="14sp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="60dp"
+            android:textColor="?attr/color_main2_600" />
+
+        <SeekBar
+            android:id="@+id/color_picker_b"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="255"
+            android:progress="128"
+            android:thumbTint="?attr/color_main1_500"
+            android:progressTint="?attr/color_main1_500" />
+
+    </LinearLayout>
+
+    <!-- Preview -->
+    <View
+        android:id="@+id/color_picker_preview"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:background="#808080" />
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        android:gravity="end">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/color_picker_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@android:string/cancel"
+            android:textSize="14sp"
+            android:textColor="?attr/color_main2_600"
+            android:layout_marginEnd="16dp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/color_picker_ok"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@android:string/ok"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="?attr/color_main1_500" />
+
+    </LinearLayout>
+
+</LinearLayout>

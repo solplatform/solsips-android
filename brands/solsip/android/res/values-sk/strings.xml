@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_channel_call_name">Oznámenia o aktívnych hovoroch &appName;</string>
+<string name="notification_channel_missed_call_name">Oznámenia o zmeškaných hovoroch &appName;</string>
+<string name="notification_channel_service_name">Oznámenia služby &appName;</string>
+<string name="notification_channel_chat_name">Oznámenia o okamžitých správach &appName;</string>
+<string name="notification_channel_incoming_call_name">Oznámenia o prichádzajúcich hovoroch &appName;</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="welcome_page_subtitle">v &appName;</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Preferujem vytvorenie &appName; účtu</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Niektoré funkcie ako skupinové správy alebo videokonferencie vyžadujú účet &appName; \n\nTieto funkcie sú skryté, pokiaľ sa zaregistrujete pomocou SIP adresy tretej strany.\n\nPre aktiváciu v komerčnom prostredí nás, prosím, kontaktujte.</string>
+<string name="assistant_permissions_subtitle">Pre plné využívanie &appName; potrebujeme udelenie nasledovných oprávnení:</string>
+<string name="assistant_permissions_read_contacts_title"><b>Čítanie kontaktov:</b> Pre zobrazenie Vašich kontaktov a zistení, kto používa &appName;.</string>
+<string name="help_about_title">O aplikácii &appName;</string>
+<string name="help_about_user_guide_title">Sprievodca &appName;</string>
+<string name="settings_advanced_go_to_android_app_settings_title">&appName; Nastavenia Androidu</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Tento režim Vám umožňuje využívať všetky funkcie &appName; a zároveň zostať kompatibilný s akoukoľvek SIP službou vďaka šifrovaniu medzi dvomi koncovými bodmi.</string>
+<string name="manage_account_dialog_international_prefix_help_message">Vyberte svoju krajinu, aby &appName; mohol správne spárovať Vaše kontakty.</string>
+<string name="help_about_privacy_policy_subtitle">Aké informácie &appName; zbiera a používa</string>
+<string name="help_about_contribute_translations_title">Prispieť do prekladu &appName;</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Zobraziť &appName; kontakty</string>
+<string name="contact_sms_invite_content">Ahoj, pridaj sa ku mne na &appName;! Aplikáciu si môžeš zdarma stiahnuť tu: %s</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; nemôže tento súbor otvoriť.\n\nMienite ho otvoriť v inej aplikácii (ak je to podporované), alebo ho exportovať do Vášho zariadenia?</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Vďaka technológii koncového šifrovania v &appName; je zachovaná dôvernosť správ, hovorov a schôdzok. Vymieňané údaje nemôže dešifrovať nikto, ani my sami.</string>
+</resources>

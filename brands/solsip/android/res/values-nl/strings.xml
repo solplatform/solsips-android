@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_channel_incoming_call_name">&appName; meldingen voor inkomende oproepen</string>
+<string name="notification_channel_missed_call_name">&appName; meldingen voor gemiste oproepen</string>
+<string name="notification_channel_service_name">&appName; servicemelding</string>
+<string name="notification_channel_chat_name">&appName; meldingen voor directe berichten</string>
+<string name="welcome_page_subtitle">in &appName;</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Ik geef er de voorkeur aan om een &appName;-account aan te maken</string>
+<string name="help_about_title">Over &appName;</string>
+<string name="help_about_contribute_translations_title">Draag bij aan &appName;-vertaling</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Deze modus stelt je in staat om van alle &appName;-functionaliteiten te genieten, terwijl je interoperabel blijft met elke SIP-dienst via point-to-point versleuteling.</string>
+<string name="notification_channel_call_name">&appName; actieve oproepmeldingen</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Voor sommige functies is een &appName;-account vereist, zoals groepsberichten en videoconferenties.\n\nDeze functies zijn verborgen wanneer u zich registreert met een SIP-account van derden.\n\nNeem contact met ons op om deze functie in een commercieel project toe te voegen.</string>
+<string name="assistant_permissions_subtitle">Om optimaal van &appName; te kunnen genieten, moet u ons de volgende rechten verlenen:</string>
+<string name="assistant_permissions_read_contacts_title"><b>Contacten lezen:</b> Hiermee geeft u uw contactpersonen weer en kunt u achterhalen wie &appName; gebruikt.</string>
+<string name="help_about_privacy_policy_subtitle">Welke informatie &appName; verzamelt en gebruikt</string>
+<string name="manage_account_dialog_international_prefix_help_message">Kies je land zodat &appName; je contacten kan koppelen.</string>
+<string name="settings_advanced_go_to_android_app_settings_title">Android-instellingen van &appName;</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Bekijk &appName; contacten</string>
+<string name="contact_sms_invite_content">Hallo, sluit je bij me aan op &appName;! Je kunt het gratis downloaden via %s</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; kan dit bestand niet openen.\n\nWil je het openen in een andere app (indien mogelijk), of het exporteren naar je apparaat?</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Dankzij de eind-tot-eind versleutelingstechnologie in &appName; zijn de vertrouwelijkheid van berichten, oproepen en vergaderingen gegarandeerd. Niemand kan de uitgewisselde gegevens decoderen, zelfs wij niet.</string>
+<string name="help_about_user_guide_title">&appName; gebruikershandleiding</string>
+</resources>

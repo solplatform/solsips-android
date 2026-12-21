@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View" />
+        <variable
+            name="model"
+            type="org.linphone.ui.main.chat.model.PromoApplicationModel" />
+        <variable
+            name="onApplyClickListener"
+            type="android.view.View.OnClickListener" />
+        <variable
+            name="onLongClickListener"
+            type="android.view.View.OnLongClickListener" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/promo_application_view"
+            android:backgroundTint="?attr/color_main1_500"
+            android:textColor="@android:color/white"
+            android:textSize="13sp"
+            app:onClickListener="@{onApplyClickListener}"
+            app:onLongClickListener="@{onLongClickListener}"/>
+    </LinearLayout>
+</layout>

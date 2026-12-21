@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_channel_missed_call_name">Уведомления о пропущенных звонках &appName;</string>
+<string name="notification_channel_service_name">Служебные уведомления &appName;</string>
+<string name="notification_channel_chat_name">Уведомления о мгновенных сообщениях &appName;</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="welcome_page_subtitle">в &appName;</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Я предпочитаю создать учетную запись &appName;</string>
+<string name="notification_channel_incoming_call_name">Уведомления о входящих звонках &appName;</string>
+<string name="notification_channel_call_name">Уведомления об активных звонках &appName;</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Для некоторых функций требуется учетная запись &appName;, например, групповые сообщения, видеоконференции…\n\nЭти функции скрыты при регистрации с использованием стороннего SIP-аккаунта.\n\nЧтобы включить её в коммерческом проекте, свяжитесь с нами.</string>
+<string name="assistant_login_third_party_sip_account_title">Вход &appName; (SIP)</string>
+<string name="settings_advanced_go_to_android_app_settings_title">Параметры &appName; в Android</string>
+<string name="manage_account_dialog_international_prefix_help_message">Выберите страну, чтобы разрешить &appName; сопоставлять ваши контакты.</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Этот режим позволяет вам пользоваться всеми функциями &appName;, сохраняя при этом совместимость с любым SIP-провайдером посредством шифрования «точка-точка».</string>
+<string name="assistant_permissions_read_contacts_title"><b>Чтение контактов:</b> Чтобы отобразить ваши контакты и узнать, кто использует &appName;.</string>
+<string name="help_about_title">О &appName;</string>
+<string name="help_about_privacy_policy_subtitle">Какую информацию собирает и использует &appName;</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Смотреть контакты &appName;</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; не удается открыть этот файл.\n\nХотите открыть его в другом приложении (если возможно) или экспортировать на свое устройство?</string>
+<string name="contact_sms_invite_content">Привет, присоединяйся ко мне на &appName;! Ты можешь скачать его бесплатно на %s</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Благодаря технологии сквозного шифрования в &appName;, гарантируется конфиденциальность сообщений, звонков и встреч. Никто не может расшифровать обмен данными, даже мы сами.</string>
+<string name="help_about_contribute_translations_title">Внесите свой вклад в перевод &appName;</string>
+<string name="assistant_permissions_subtitle">Чтобы в полной мере насладиться &appName; нам нужно, чтобы вы предоставили следующие разрешения:</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">Используйте редактор контактов &appName; для родных контактов</string>
+<string name="settings_contacts_ldap_verbose_mode_title">Добавить логи LDAP в журналы &appName;</string>
+<string name="notification_account_registration_error_message">Откройте &appName; чтобы обновить регистрацию</string>
+</resources>

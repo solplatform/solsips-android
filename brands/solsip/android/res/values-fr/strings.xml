@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="notification_account_registration_error_message">Ouvrez &appName; pour rafraîchir la connexion</string>
+<string name="notification_call_redirection_message">L\'appel va être redirigé via &appName; dans 4 secondes sauf instruction contraire.</string>
+<string name="welcome_page_subtitle">sur &appName;</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Certaines fonctionnalités telles que les conversations de groupe, les vidéo-conférences, etc… nécessitent un compte &appName;.\n\nCes fonctionnalités seront masquées si vous utilisez un compte SIP tiers.\n\nPour les activer dans un projet commercial, merci de nous contacter.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Je préfère créer un compte &appName;</string>
+<string name="assistant_permissions_subtitle">Pour vous permettre de profiter pleinement de &appName;, nous avons besoin des autorisations suivantes :</string>
+<string name="assistant_permissions_read_contacts_title"><b>Contacts :</b> Pour afficher vos contacts et retrouver qui utilise &appName;.</string>
+<string name="help_about_title">À propos de &appName;</string>
+<string name="help_about_user_guide_title">Guide utilisateur &appName;</string>
+<string name="help_about_privacy_policy_subtitle">Quelles informations &appName; collecte et utilise</string>
+<string name="help_about_contribute_translations_title">Aider à traduire &appName;</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">Editer les contacts natifs dans &appName;</string>
+<string name="settings_contacts_ldap_verbose_mode_title">Ajouter les logs LDAP à ceux de &appName;</string>
+<string name="settings_advanced_go_to_android_app_settings_title">Paramètres Android de &appName;</string>
+<string name="manage_account_dialog_international_prefix_help_message">Choisissez votre pays pour permettre à &appName; de faire le lien avec vos contacts.</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Ce mode vous permet de profiter de toutes les fonctionnalités de &appName; tout en restant interopérable avec n’importe qu’elle autre service SIP.</string>
+<string name="contacts_list_filter_popup_see_linphone_only">Contacts &appName;</string>
+<string name="contact_sms_invite_content">Salut, rejoins moi sur &appName; ! Tu peux le télécharger gratuitement sur %s</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">Grâce à la technologie de chiffrement de bout en bout de &appName;, la confidentialité de vos messages, appels et réunions avec vos correspondants est garantie. Personne ne pourra déchiffrer vos conversations, pas même &appName;.</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; ne peut ouvrir ce fichier.\n\nVoulez-vous l\'ouvrir dans une autre app (si possible), ou le sauvegarder sur votre appareil ?</string>
+</resources>

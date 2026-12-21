@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="conversation_dialog_open_or_export_file_message">&appName;无法打开此文件。\n\n您想在另一个应用程序中打开它（如果可能的话），还是在您的设备上导出它？</string>
+<string name="assistant_permissions_read_contacts_title"><b>读取联系人：</b>显示您的联系人并查找谁在使用 &appName;。</string>
+<string name="notification_channel_incoming_call_name">&appName; 来电中</string>
+<string name="notification_channel_missed_call_name">&appName; 未接来电</string>
+<string name="notification_channel_service_name">&appName; 服务通知</string>
+<string name="notification_channel_chat_name">&appName; 即时消息通知</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="welcome_page_subtitle">在&appName;</string>
+<string name="assistant_permissions_subtitle">充分享受&appName;我们需要您授予我们以下权限：</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">我更喜欢创建一个&appName;账户</string>
+<string name="help_about_privacy_policy_subtitle">什么信息&appName;收集和使用</string>
+<string name="help_about_contribute_translations_title">在&appName;上投稿翻译</string>
+<string name="help_about_title">关于 &appName;</string>
+<string name="settings_advanced_go_to_android_app_settings_title">&appName;安卓设置</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">此模式允许您享受所有&appName;功能，同时通过端对端加密与任何SIP服务保持互操作性。</string>
+<string name="contacts_list_filter_popup_see_linphone_only">查看&appName;联系人</string>
+<string name="contact_sms_invite_content">您好，加入我的&appName;！您可以在%s免费下载</string>
+<string name="manage_account_dialog_international_prefix_help_message">选择您的国家以允许&appName;匹配您的联系人。</string>
+<string name="notification_channel_call_name">&appName; 通话中</string>
+<string name="assistant_third_party_sip_account_warning_explanation">某些功能需要&appName;账户，如群消息、视频会议…\n\n当您使用第三方SIP账户注册时，这些功能将被隐藏。\n\n要在商业项目中启用它，请联系我们。</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">得益于&appName;中的端到端加密技术保证信息、通话和会议的保密性。没有人能解密交换的数据，即使是我们自己。</string>
+<string name="help_about_user_guide_title">&appName; 用户指南</string>
+<string name="notification_account_registration_error_message">打开&appName;以刷新注册</string>
+<string name="settings_contacts_ldap_verbose_mode_title">将 LDAP 日志添加到 &appName; 的日志中</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">使用 &appName; 联系编辑以获取本地联系人</string>
+</resources>

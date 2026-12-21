@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <import type="android.view.View" />
+        <variable
+            name="backClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="grantBatteryClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="grantNotificationsClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="openDeveloperOptionsClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="applyDozeClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="copyCommandsClickListener"
+            type="View.OnClickListener" />
+        <variable
+            name="viewModel"
+            type="org.linphone.ui.main.settings.viewmodel.LabViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="?attr/color_background_contrast_in_dark_mode">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/top_bar_height"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <ImageView
+                android:id="@+id/back"
+                android:onClick="@{backClickListener}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/caret_left"
+                android:padding="6dp"
+                android:contentDescription="@string/content_description_go_back_icon"
+                app:tint="?attr/color_main1_500" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/main_page_title_style"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="@string/lab_title"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:background="?attr/color_grey_100">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Developer mode required (visible when dev disabled) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/shape_squircle_white_background"
+                    android:padding="16dp"
+                    android:visibility="@{viewModel.developerModeEnabled ? View.GONE : View.VISIBLE, default=gone}"
+                    android:layout_marginBottom="16dp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/settings_subtitle_style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lab_developer_mode_required_title" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/settings_subtitle_style"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/lab_developer_mode_required_subtitle" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/tertiary_button_label_style"
+                        android:id="@+id/open_developer_options"
+                        android:onClick="@{openDeveloperOptionsClickListener}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:background="@drawable/tertiary_button_background"
+                        android:gravity="center"
+                        android:text="@string/settings_advanced_go_to_android_app_settings_title" />
+                </LinearLayout>
+
+                <!-- Mode / rights / ADB informational sections (visible when dev enabled) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="@{viewModel.developerModeEnabled ? View.VISIBLE : View.GONE, default=gone}">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/shape_squircle_white_background"
+                        android:padding="16dp"
+                        android:layout_marginBottom="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_title_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lab_status_title" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/keep_alive_status_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@{viewModel.keepAliveStatusText, default=@string/lab_status_loading}"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/shape_squircle_white_background"
+                        android:padding="16dp"
+                        android:layout_marginBottom="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_title_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lab_android_rights_title"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <!-- Battery / foreground -> OS not killing app -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/lab_battery_status_title"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/battery_status_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@{viewModel.batteryOptimizationIgnored ? @string/lab_android_rights_granted : @string/lab_android_rights_not_granted, default=@string/lab_android_rights_not_granted}"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/tertiary_button_label_style"
+                            android:id="@+id/grant_battery"
+                            android:onClick="@{grantBatteryClickListener}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:background="@drawable/tertiary_button_background"
+                            android:gravity="center"
+                            android:text="@string/lab_battery_action_grant" />
+
+                        <!-- Notifications (only meaningful on Android 13+) -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:text="@string/lab_notifications_status_title"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/notifications_status_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@{viewModel.notificationsStatusText, default=@string/lab_android_rights_not_granted}"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/tertiary_button_label_style"
+                            android:id="@+id/grant_notifications"
+                            android:onClick="@{grantNotificationsClickListener}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:background="@drawable/tertiary_button_background"
+                            android:gravity="center"
+                            android:visibility="@{viewModel.notificationsRequestSupported ? View.VISIBLE : View.GONE, default=gone}"
+                            android:text="@string/lab_android_request_notifications" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/shape_squircle_white_background"
+                        android:padding="16dp">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_title_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/lab_adb_rights_title" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/lab_doze_status_title"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/doze_status_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@{viewModel.dozeStatusText, default=@string/lab_doze_status_unknown}"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/lab_doze_explain"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/doze_downloads_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:autoLink="web"
+                            android:linksClickable="true"
+                            android:text="@string/lab_doze_downloads"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/tertiary_button_label_style"
+                            android:id="@+id/disable_doze_button"
+                            android:onClick="@{applyDozeClickListener}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:background="@drawable/tertiary_button_background"
+                            android:gravity="center"
+                            android:text="@string/lab_doze_apply_button" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/tertiary_button_label_style"
+                            android:id="@+id/copy_commands_button"
+                            android:onClick="@{copyCommandsClickListener}"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:background="@drawable/tertiary_button_background"
+                            android:gravity="center"
+                            android:text="@string/lab_doze_copy_button" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:text="@string/lab_doze_log_title"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/settings_subtitle_style"
+                            android:id="@+id/doze_log_label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="monospace"
+                            android:textSize="10sp"
+                            android:text="@{viewModel.dozeLogText, default=@string/lab_doze_log_empty}"
+                            android:maxLines="999"
+                            android:ellipsize="none" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</layout>

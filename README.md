@@ -1,35 +1,48 @@
 # SolSIP
 
-Open-source SIP softphone for Android, based on [Linphone](https://www.linphone.org/).
-
-SolSIP is a lightweight VoIP and video client that works with SIP servers (including Flexisip).
-
-## Features
-
-- Audio and video calls over SIP
-- Compatible with Flexisip and other standard SIP servers
-- Built with Kotlin
-- Open source (GPLv3)
+Open-source SIP softphone for Android, based on [Linphone](https://www.linphone.org/) (GPLv3).
+SolSIP is a lightweight VoIP/video client that works with SIP servers including Flexisip;
+this repository contains the **SolSIP brand** (`com.xdexborder.solsip`, version `6.3.1`).
 
 ## Download
 
-Download the latest APK from the [Releases](https://github.com/solplatform/solsips-android/releases/latest) page.
+- Stable APK: [latest release APK](https://github.com/solplatform/solsips-android/releases/latest/download/solsip-release.apk)
+- Release page: [Releases](https://github.com/solplatform/solsips-android/releases/latest)
+- Website: [solplatform.github.io](https://solplatform.github.io)
 
-Or visit the project website: [solplatform.github.io](https://solplatform.github.io)
+The app checks GitHub Releases (`solplatform/solsips-android`) for updates and
+skips the check when installed from Google Play / RuStore.
+
+## Build
+
+Requirements: Android SDK + JDK 21, and a local Linphone SDK path in
+`gradle.properties`:
+
+```properties
+LinphoneSdkBuildDir=/absolute/path/to/linphone-sdk/build
+```
+
+```bash
+./gradlew assembleSolsipRelease
+```
+
+Release APK: `app/build/outputs/apk/solsip/release/solsip-release.apk`.
+
+Secrets are not published:
+
+- copy `keystore.properties.example` to `keystore.properties` for your signing key
+  (without it release builds fall back to the debug signing key);
+- copy `brands/solsip/google-services.json.example` to
+  `brands/solsip/google-services.json` if you need your own FCM project
+  (the public build works without FCM).
 
 ## License
 
-This project is licensed under the **GNU General Public License v3.0**.
-
-It is based on [Linphone](https://github.com/BelledonneCommunications/linphone-android), which is also distributed under GPLv3.
-
-See the [LICENSE](LICENSE) file for details.
-
-## Credits
-
-- Based on [Linphone](https://www.linphone.org/) by Belledonne Communications
-- Developed and maintained by SolPlatform
+GNU General Public License v3.0 — see [LICENSE](LICENSE). Based on
+[Linphone](https://github.com/BelledonneCommunications/linphone-android).
 
 ## Related projects
 
-- [SolAgent](https://github.com/solplatform/solagent) — helper app that deploys Flexisip server for SolSIP
+- [SolAgent](https://github.com/solplatform/solagent) — helper app that deploys a Flexisip server for SolSIP
+- [SolPlatform](https://solplatform.github.io) — project website
+

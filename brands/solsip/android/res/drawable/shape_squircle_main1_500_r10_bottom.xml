@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners
+        android:bottomLeftRadius="10dp"
+        android:bottomRightRadius="10dp" />
+    <gradient
+        android:type="linear"
+        android:angle="0"
+        android:startColor="@color/xmobile_gold_edge"
+        android:centerColor="@color/xmobile_gold_center"
+        android:endColor="@color/xmobile_gold_edge" />
+</shape>

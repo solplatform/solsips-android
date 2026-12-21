@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/assistant_nav_graph"
+    app:startDestination="@id/thirdPartySipAccountLoginFragment">
+
+    <fragment
+        android:id="@+id/thirdPartySipAccountLoginFragment"
+        android:name="org.linphone.ui.assistant.fragment.ThirdPartySipAccountLoginFragment"
+        android:label="ThirdPartySipAccountLoginFragment"
+        tools:layout="@layout/assistant_third_party_sip_account_login_fragment" />
+
+    <fragment
+        android:id="@+id/permissionsFragment"
+        android:name="org.linphone.ui.assistant.fragment.PermissionsFragment"
+        android:label="PermissionsFragment"
+        tools:layout="@layout/assistant_permissions_fragment">
+
+        <action
+            android:id="@+id/action_permissionsFragment_to_thirdPartySipAccountLoginFragment"
+            app:destination="@id/thirdPartySipAccountLoginFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:launchSingleTop="true"
+            app:popUpTo="@id/thirdPartySipAccountLoginFragment"
+            app:popUpToInclusive="false" />
+
+    </fragment>
+
+    <action
+        android:id="@+id/action_global_permissionsFragment"
+        app:destination="@id/permissionsFragment"/>
+
+</navigation>

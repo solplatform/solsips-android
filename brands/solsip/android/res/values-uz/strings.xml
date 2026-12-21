@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+<!ENTITY appName "SolSIP">
+]>
+<resources>
+<string name="notification_channel_missed_call_name">&appName; — oʻtkazib yuborilgan qoʻngʻiroqlar bildirishnomalari</string>
+<string name="notification_channel_service_name">&appName; xizmat bildirishnomalari</string>
+<string name="notification_channel_chat_name">&appName; tezkor xabarlar bildirishnomalari</string>
+<string name="notification_channel_incoming_call_name">&appName; — kiruvchi qoʻngʻiroqlar bildirishnomalari</string>
+<string name="notification_channel_call_name">&appName; — faol qoʻngʻiroqlar bildirishnomalari</string>
+<string name="notification_push_received_title">&appName;</string>
+<string name="notification_file_transfer_title">&appName;</string>
+<string name="notification_account_registration_error_message">Roʻyxatdan oʻtishni yangilash uchun &appName; ni oching</string>
+<string name="notification_call_redirection_message">Aksini aytmasangiz, qoʻngʻiroq 4 soniyada &appName; orqali yoʻnaltiriladi.</string>
+<string name="welcome_page_subtitle">&appName; da</string>
+<string name="assistant_login_third_party_sip_account_title">&appName; SIP hisobiga kirish</string>
+<string name="assistant_third_party_sip_account_warning_explanation">Baʼzi funksiyalar &appName; hisobini talab qiladi: guruh xabarlari, video konferensiyalar…\n\nUchinchi tomon SIP hisobi bilan roʻyxatdan oʻtganingizda bu funksiyalar yashiriladi.\n\nTijorat loyihasida ularni yoqish uchun biz bilan bogʻlaning.</string>
+<string name="assistant_third_party_sip_account_create_linphone_account">Men &appName; hisobini yaratishni afzal koʻraman</string>
+<string name="assistant_permissions_subtitle">&appName; dan toʻliq foydalanish uchun quyidagi ruxsatlarni berishingiz kerak:</string>
+<string name="assistant_permissions_read_contacts_title"><b>Kontaktlarni oʻqish:</b> kontaktlaringizni koʻrsatish va kim &appName; dan foydalanishini aniqlash uchun.</string>
+<string name="help_about_title">&appName; haqida</string>
+<string name="help_about_user_guide_title">&appName; foydalanuvchi qoʻllanmasi</string>
+<string name="help_about_privacy_policy_subtitle">&appName; qanday maʼlumotlarni toʻplaydi va ishlatadi</string>
+<string name="help_about_contribute_translations_title">&appName; tarjimasiga hissa qoʻshish</string>
+<string name="settings_contacts_edit_native_contacts_in_linphone_title">Qurilma kontaktlari uchun &appName; muharriridan foydalanish</string>
+<string name="settings_contacts_ldap_verbose_mode_title">LDAP jurnallarini &appName; jurnallariga qoʻshish</string>
+<string name="battery_optimization_rationale">&appName; SIP qoʻngʻiroqlarini olish uchun doimiy xizmatni ishlatib turadi. Iltimos, unga fonda cheklovsiz ishlashga ruxsat bering.</string>
+<string name="settings_advanced_go_to_android_app_settings_title">&appName; Android sozlamalari</string>
+<string name="manage_account_dialog_international_prefix_help_message">&appName; kontaktlaringizni moslashtirishi uchun davlatingizni tanlang.</string>
+<string name="manage_account_e2e_encrypted_mode_interoperable_summary">Bu rejim nuqtadan-nuqtaga shifrlash orqali har qanday SIP xizmati bilan moslikni saqlab, &appName; ning barcha funksiyalaridan foydalanish imkonini beradi.</string>
+<string name="contacts_list_filter_popup_see_linphone_only">&appName; kontaktlari</string>
+<string name="contact_sms_invite_content">Salom, &appName; ga qoʻshiling! Uni %s manzilidan bepul yuklab olishingiz mumkin</string>
+<string name="conversation_end_to_end_encrypted_bottom_sheet_message">&appName; dagi uchdan-uchga shifrlash texnologiyasi tufayli xabarlar, qoʻngʻiroqlar va uchrashuvlar maxfiyligi kafolatlanadi. Almashilgan maʼlumotlarni hech kim, hatto biz ham ocha olmaymiz.</string>
+<string name="conversation_dialog_open_or_export_file_message">&appName; bu faylni ocha olmaydi.\n\nUni boshqa ilovada ochishni (agar imkoni boʻlsa) yoki qurilmangizga eksport qilishni xohlaysizmi?</string>
+</resources>

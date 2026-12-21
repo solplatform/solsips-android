@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lab Device Owner / active admin. Empty policies: we only need the admin bit so ADB can
+         call dpm set-device-owner / set-active-admin. -->
+</device-admin>

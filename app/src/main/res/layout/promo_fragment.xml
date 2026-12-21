@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View" />
+        <variable name="backClickListener" type="View.OnClickListener" />
+        <variable name="applyPreviewClickListener" type="View.OnClickListener" />
+        <variable name="submitAppClickListener" type="View.OnClickListener" />
+        <variable name="viewModel" type="org.linphone.ui.main.promo.viewmodel.PromoViewModel" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Preview image — full width, behind ScrollView -->
+        <ImageView
+            android:id="@+id/preview_image"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/top_bar_height"
+            android:adjustViewBounds="true"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/color_background_contrast_in_dark_mode">
+
+                <ImageView
+                    style="@style/icon_top_bar_button_style"
+                    android:id="@+id/back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:src="@drawable/caret_left"
+                    android:contentDescription="@string/content_description_go_back_icon"
+                    android:onClick="@{backClickListener}"
+                    app:tint="?attr/color_main1_500"
+                    app:layout_constraintBottom_toBottomOf="@id/title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/title" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    style="@style/main_page_title_style"
+                    android:id="@+id/title"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/top_bar_height"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/promo_title"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/back"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ScrollView
+                    android:id="@+id/scroll"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:fillViewport="true"
+                    android:background="?attr/color_grey_100"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/back"
+                    app:layout_constraintBottom_toBottomOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="@dimen/screen_bottom_margin">
+
+                        <!-- Section 0: Промт для ИИ -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/section_header_style"
+                            android:id="@+id/section_ai_prompt_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="10dp"
+                            android:padding="10dp"
+                            android:text="@string/promo_ai_prompt_title"
+                            android:maxWidth="@dimen/section_max_width" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/section_ai_prompt"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/shape_squircle_white_background"
+                            android:maxWidth="@dimen/section_max_width">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent">
+
+                                 <!-- Описание -->
+                                 <androidx.appcompat.widget.AppCompatTextView
+                                      android:id="@+id/ai_prompt_description"
+                                      android:layout_width="match_parent"
+                                      android:layout_height="wrap_content"
+                                      android:text="@string/promo_ai_prompt_description"
+                                      android:textSize="13sp"
+                                      android:textColor="?attr/color_text"
+                                      android:layout_marginBottom="12dp"/>
+
+                                 <!-- Поле URL -->
+                                 <com.google.android.material.textfield.TextInputLayout
+                                     android:layout_width="match_parent"
+                                     android:layout_height="wrap_content"
+                                     android:hint="@string/promo_ai_prompt_url_hint"
+                                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                     android:layout_marginBottom="12dp">
+                                     <com.google.android.material.textfield.TextInputEditText
+                                         android:id="@+id/ai_prompt_url_input"
+                                         android:layout_width="match_parent"
+                                         android:layout_height="wrap_content"
+                                         android:inputType="textUri"
+                                         android:maxLines="1"/>
+                                 </com.google.android.material.textfield.TextInputLayout>
+
+                                 <!-- Текст промта -->
+                                 <androidx.appcompat.widget.AppCompatTextView
+                                     android:id="@+id/ai_prompt_text"
+                                     android:layout_width="match_parent"
+                                     android:layout_height="wrap_content"
+                                     android:maxHeight="300dp"
+                                     android:minHeight="200dp"
+                                     android:background="@drawable/shape_squircle_gray_100_background"
+                                     android:padding="12dp"
+                                     android:textSize="12sp"
+                                     android:lineSpacingExtra="4dp"
+                                     android:fontFamily="monospace"
+                                     android:scrollbars="vertical"
+                                     android:textIsSelectable="true"/>
+
+                                  <!-- Кнопка копирования -->
+                                  <androidx.appcompat.widget.AppCompatTextView
+                                      android:id="@+id/ai_prompt_copy_button"
+                                      android:layout_width="match_parent"
+                                      android:layout_height="wrap_content"
+                                      android:layout_marginTop="12dp"
+                                      android:padding="12dp"
+                                      android:gravity="center"
+                                      android:background="?attr/selectableItemBackground"
+                                      android:text="@string/promo_ai_prompt_copy"
+                                      android:textSize="14sp"
+                                      android:textColor="?attr/color_main1_500"
+                                      android:textStyle="bold"/>
+
+                                  <!-- Кнопка открыть Grok -->
+                                  <androidx.appcompat.widget.AppCompatTextView
+                                      android:id="@+id/ai_prompt_open_grok_button"
+                                      android:layout_width="match_parent"
+                                      android:layout_height="wrap_content"
+                                      android:layout_marginTop="8dp"
+                                      android:padding="12dp"
+                                      android:gravity="center"
+                                      android:background="?attr/selectableItemBackground"
+                                      android:text="@string/promo_ai_prompt_open_grok"
+                                      android:textSize="14sp"
+                                      android:textColor="?attr/color_main1_500"
+                                      android:textStyle="bold"/>
+
+                             </LinearLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Section 1: Размещение рекламы -->
+                        <include
+                            layout="@layout/section_placement"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="10dp"
+                            bind:viewModel="@{viewModel}"
+                            android:maxWidth="@dimen/section_max_width" />
+
+                        <!-- Section 2: Предварительный просмотр -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/section_header_style"
+                            android:id="@+id/section_preview_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="20dp"
+                            android:padding="10dp"
+                            android:text="@string/promo_section_preview"
+                            android:maxWidth="@dimen/section_max_width" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/section_preview"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/shape_squircle_white_background"
+                            android:maxWidth="@dimen/section_max_width">
+
+                            <include
+                                layout="@layout/promo_preview_light"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                bind:viewModel="@{viewModel}" />
+
+                            <include
+                                layout="@layout/promo_preview_dark"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                bind:viewModel="@{viewModel}" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Section 3: Настройки рекламного баннера -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/section_header_style"
+                            android:id="@+id/section_ad_settings_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="20dp"
+                            android:padding="10dp"
+                            android:text="Настройки рекламного баннера"
+                            android:maxWidth="@dimen/section_max_width" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/section_ad_settings"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/shape_squircle_white_background"
+                            android:maxWidth="@dimen/section_max_width">
+
+                            <!-- Внешний URL -->
+                            <androidx.appcompat.widget.AppCompatTextView
+                                style="@style/header_style"
+                                android:id="@+id/ad_external_url_label"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="16dp"
+                                android:layout_marginTop="16dp"
+                                android:layout_marginBottom="16dp"
+                                android:text="@string/promo_external_url"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <androidx.appcompat.widget.AppCompatEditText
+                                android:id="@+id/ad_external_url"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="16dp"
+                                android:layout_marginTop="4dp"
+                                android:hint="@string/promo_external_url_hint"
+                                android:inputType="textUri"
+                                android:text="@={viewModel.externalUrl}"
+                                android:background="@drawable/shape_squircle_white_background"
+                                android:padding="10dp"
+                                android:textSize="13sp"
+                                app:layout_constraintTop_toBottomOf="@id/ad_external_url_label"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Section 4: Настройки кнопки рекламы -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/section_header_style"
+                            android:id="@+id/section_button_settings_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="20dp"
+                            android:padding="10dp"
+                            android:text="@string/promo_button_settings_title"
+                            android:maxWidth="@dimen/section_max_width" />
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/section_button_settings"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/shape_squircle_white_background"
+                            android:maxWidth="@dimen/section_max_width">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent">
+
+                                <!-- Эмодзи -->
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:hint="@string/promo_button_emoji_hint">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/emoji_edit_text"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:inputType="textFilter"
+                                        android:maxLength="1"
+                                        android:gravity="center"
+                                        android:textSize="36sp"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <!-- Горизонтальное смещение -->
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/promo_button_offset_label"
+                                    android:layout_marginTop="12dp"
+                                    android:layout_marginBottom="4dp"/>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
+
+                                    <com.google.android.material.slider.Slider
+                                        android:id="@+id/emoji_offset_slider"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        app:tickVisible="false"/>
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/offset_value_text"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:textSize="16sp"/>
+                                </LinearLayout>
+
+                                <!-- Размер эмодзи -->
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/promo_button_emoji_size_label"
+                                    android:layout_marginTop="12dp"
+                                    android:layout_marginBottom="4dp"/>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
+
+                                    <com.google.android.material.slider.Slider
+                                        android:id="@+id/emoji_size_slider"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        app:tickVisible="false"/>
+
+                                    <androidx.appcompat.widget.AppCompatTextView
+                                        android:id="@+id/emoji_size_value_text"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:textSize="16sp"/>
+                                </LinearLayout>
+
+                                <!-- Отражение эмодзи -->
+                                <com.google.android.material.materialswitch.MaterialSwitch
+                                    android:id="@+id/emoji_mirror_switch"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="@string/promo_button_mirror_label" />
+
+                                <!-- Превью кнопки -->
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:id="@+id/button_preview_text"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="16dp"
+                                    android:gravity="center"
+                                    android:textSize="48sp"/>
+                            </LinearLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/tertiary_button_label_style"
+                            android:id="@+id/apply_preview_button"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="16dp"
+                            android:text="@string/promo_preview_embed"
+                            android:onClick="@{applyPreviewClickListener}" />
+
+                    </LinearLayout>
+
+                </ScrollView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </FrameLayout>
+
+</layout>
